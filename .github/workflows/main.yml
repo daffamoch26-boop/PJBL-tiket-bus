@@ -1,0 +1,26 @@
+
+name: Build Aplikasi Tiket Bus
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Mengambil Kode
+        uses: actions/checkout@v4
+
+      - name: Compile C++ Menjadi EXE
+        run: |
+          g++ main.cpp -o AplikasiTiketBus.exe -static -static-libgcc -static-libstdc++
+
+      - name: Upload File EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aplikasi-Tiket-Bus
+          path: AplikasiTiketBus.exe
